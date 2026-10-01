@@ -79,9 +79,6 @@ Do not hide diagnostic issues.
 
 ## Code conventions
 
-- Use tidyverse with native pipe (`|>`)
-- Document functions with a purpose comment at top
 - Separate data processing, model fitting, and output extraction into distinct scripts
 - Analysis scripts should be source-able from Quarto/Rmd
-- Use `here()` for all file paths
-- Write CSV for intermediate data, RDS for R objects
+- Write CSV for data, RDS for R objects
