@@ -22,6 +22,8 @@ description: >
 
 ## Model selection
 
+Do not report AIC, BIC, R² or deviance explained unless asked (see global CLAUDE.md).
+
 Choose model family based on the outcome distribution:
 
 | Outcome | First choice | Check | Alternative |
