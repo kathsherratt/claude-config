@@ -1,6 +1,6 @@
 ---
 name: visualise-data
-description: Figures and tables in R (ggplot2, kableExtra, patchwork). Tufte-inspired, high data-ink, black and red palette, publication export, standalone captions. Overrides generic dataviz skills.
+description: Figures and tables in R (ggplot2, kableExtra, patchwork). Tufte-inspired, high data-ink, greyscale by default, viridis when colour is needed, publication export, standalone captions. Overrides generic dataviz skills.
 ---
 
 # Visualise data
@@ -36,22 +36,27 @@ Calibrate density to the reader: denser for analysts and papers, simpler for pol
 
 ## Colour
 
+Default is greyscale. Use colour only when a grouping cannot be shown by position, facets (small multiples), direct labels, shape, or linetype.
+
 | Use | Colour |
 |---|---|
 | Primary data | `#1a1a1a` |
-| Highlight | `#c0392b` |
 | Secondary / reference group | `#7f7f7f` |
 | Gridlines | `#d4d4d4` |
 | Background | white |
 
-More than two categories: colourblind-safe ColorBrewer qualitative ("Dark2", "Set2") or viridis. Over 7 categories: shape or linetype, or small multiples.
-Continuous: viridis or single-hue sequential; diverging only with a meaningful midpoint. Never rainbow.
+Emphasis: dark vs light grey, or line weight, not a highlight colour.
+When colour is needed, viridis:
+- Discrete: `scale_colour_viridis_d(end = 0.9)` (drops pale yellow on white). Over 7 categories: small multiples instead.
+- Continuous: `scale_colour_viridis_c()` / `scale_fill_viridis_c()`.
+- Diverging only with a meaningful midpoint. Never rainbow.
+
 Keep colour assignments consistent across panels and related figures.
 Never encode information in colour alone: add labels, shape, or linetype.
 
 ## R conventions
 
-- Theme: `theme_classic()` or `theme_bw()` with minimal gridlines. Explicit hex colours, not default cycles.
+- Theme: `theme_classic()` or `theme_bw()` with minimal gridlines. Greys from the Colour table; viridis scales when colour is needed, never ggplot default hues.
 - Text: axis labels 10-12pt, annotations 8-10pt minimum. Full names with units ("Forecast horizon (weeks)").
 - Multi-panel: `patchwork`, `plot_annotation(tag_levels = "A")`.
 - Dates: `scale_x_date(date_labels = "%b %Y")`. Log axes labelled in original units.
